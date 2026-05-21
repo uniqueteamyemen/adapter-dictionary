@@ -1,0 +1,12 @@
+{
+  "platforms": {
+    "vendure": {
+      "payment_event": "order.payment_settled",
+      "fields": { "orderId": "orderId", "transactionId": "transactionId" }
+    },
+    "medusa": {
+      "payment_event": "order.captured",
+      "fields": { "orderId": "id", "transactionId": "payment_id" }
+    }
+  }
+}
