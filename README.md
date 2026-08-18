@@ -47,7 +47,7 @@ This repository currently contains a **small Node.js/Express reference prototype
 
 | Present in the prototype | Not yet established by this repository |
 | --- | --- |
-| A local session-creation flow and in-memory session map. | Signed provider-origin verification. |
+| A local session-creation flow and in-memory session map. | Signed provider-origin verification in the legacy Express reference route. |
 | A narrow illustrative Vendure payment-settled route. | A resource-ready event mapping appropriate to PayLock's delivery-only boundary. |
 | A server-initiated Core request shape. | Delivery-ID deduplication, durable state, or multi-instance safety. |
 | A simple `provider_ack` call shape. | One-time resource access, authenticated `user_unlock`, and an externally evidenced single-H1 chain. |
@@ -67,6 +67,12 @@ The future implementation is held to a higher standard than a successful callbac
 | **Single effective path** | Duplicate-event, retry, race, and Core-error tests showing that only the winning path can unlock a resource. |
 | **External evidence** | A redacted signed provider record connected to the Adapter, the gate, and the Core result. |
 
+## Isolated connector foundation
+
+The repository now also contains a **test-backed, isolated GitHub Release resource-ready connector foundation** in [`connectors/`](./connectors/). It validates the signed GitHub request, permits only `release.published`, claims a delivery identifier before private Core interaction, and issues an opaque one-time ticket only after its private Core client accepts the canonical provider acknowledgement.
+
+It is deliberately separate from the legacy Express prototype and uses in-memory test scaffolding. It is **not** a deployed GitHub integration, does not generate `H1`, and does not establish a full provider-event → authenticated user-unlock evidence chain. Read [`connectors/README.md`](./connectors/README.md) before evaluating its scope.
+
 ## Product roadmap
 
 The roadmap is structured to produce evidence, not merely features.
@@ -74,7 +80,7 @@ The roadmap is structured to produce evidence, not merely features.
 | Stage | Focus | Output | Public claim allowed |
 | --- | --- | --- |
 | **0 — Reference boundary** | Preserve and document the current prototype. | Clear code-level starting point and explicit limitations. | *Reference prototype.* |
-| **1 — Hardened isolated connector** | Replace payment semantics with a signed resource-ready event; keep `H0` private. | Adapter-only branch, acceptance tests, opaque ticket design. | *Delivery-ready design under test.* |
+| **1 — Hardened isolated connector** | Replace payment semantics with a signed resource-ready event; keep `H0` private. | GitHub Release connector foundation, acceptance tests, opaque ticket design. | *Delivery-ready design under test.* |
 | **2 — Controlled external exercise** | Connect one authorized provider sandbox event to the one-time gate and Core. | Redacted primary evidence and replay/race results. | *Specific integration evidence, limited to its tested scope.* |
 | **3 — Connector system** | Version Dictionary mappings and repeat the evidence standard for additional providers. | Governed connector catalogue and compatibility discipline. | *Validated connector coverage, per provider.* |
 
@@ -91,6 +97,7 @@ The right early commercial motion is therefore a narrow, paid or research-backed
 | File | Role |
 | --- | --- |
 | [`adapter.js`](./adapter.js) | The current Express reference prototype. |
+| [`connectors/`](./connectors/) | Isolated, test-backed connector foundations and their explicit limits. |
 | [`package.json`](./package.json) | Prototype runtime dependencies and scripts. |
 | [`README.md`](./README.md) | This public-facing scope, roadmap, and evidence standard. |
 
